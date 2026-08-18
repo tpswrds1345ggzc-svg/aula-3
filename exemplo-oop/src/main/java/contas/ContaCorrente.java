@@ -12,7 +12,7 @@ package contas;
 //
 // Diferente de uma subclasse vazia, ela MUDA uma regra: todo saque cobra uma taxa.
 public class ContaCorrente extends Conta {
-
+    @Override
     public String tipoDeConta() {
         return "Conta Corrente";
     }

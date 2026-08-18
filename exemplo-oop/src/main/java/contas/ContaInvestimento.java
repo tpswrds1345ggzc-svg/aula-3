@@ -39,6 +39,7 @@ package contas;
 
 // >>> HERANÇA: ContaInvestimento É uma Conta -- por enquanto, só isso.
 
+
 public class ContaInvestimento extends Conta {
 
     // Constante do IR (Exercício 4)
@@ -53,6 +54,7 @@ public class ContaInvestimento extends Conta {
     }
 
     // Sobrescreve depositar para somar no totalAplicado além do saldo
+    @Override
     public void depositar(double valor) {
         super.depositar(valor);
         this.totalAplicado += valor;
@@ -65,6 +67,7 @@ public class ContaInvestimento extends Conta {
     }
 
     // Método de cálculo de imposto obrigatório da classe mãe (Exercício 4)
+    @Override
     public double calcularImposto() {
         // O imposto incide sobre o lucro (Saldo atual - Total Aplicado)
         double lucro = getSaldo() - totalAplicado;
@@ -74,6 +77,7 @@ public class ContaInvestimento extends Conta {
         return 0.0;
     }
 
+    @Override
     public String tipoDeConta() {
         return "Conta Investimento";
     }

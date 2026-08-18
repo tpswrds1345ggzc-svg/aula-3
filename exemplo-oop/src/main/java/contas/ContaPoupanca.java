@@ -11,6 +11,7 @@ package contas;
 //
 // >>> CLASSE: ContaPoupanca É uma Conta, mas é uma classe distinta, com constante própria.
 public class ContaPoupanca extends Conta {
+     @Override
      public String tipoDeConta() {
         return "Conta poupanca";
     }
