@@ -88,8 +88,9 @@ package app;
 // ArrayList: lista que cresce sozinha; guarda a lista polimórfica lá embaixo.
 import java.util.ArrayList;
 import java.util.Locale;
-
+import contas.Conta;
 import contas.ContaCorrente;
+import contas.ContaEstrangeira;
 import contas.ContaPoupanca;
 import investimentos.Acao;
 import tributaveis.Tributavel;
@@ -119,10 +120,14 @@ public class Main {
         // Os dados vão no CONSTRUTOR: a conta já nasce com dono e número, sem passar por
         // um estado inválido. Compare com a versão antiga, que era "new" mais três setters.
         ContaCorrente ccNatan = new ContaCorrente("Natan", "1234-5");
-
-        // Saldo: 1000.00 -- e já entra a primeira linha do extrato.
         ccNatan.depositar(1000);
-        ccNatan.depositar(999999);
+        ccNatan.sacar(100);                          // saldo: 899,50
+
+        ContaEstrangeira ceNatan = new ContaEstrangeira("Natan", "9999-9");
+        ccNatan.transferir(ceNatan, 500);
+
+        System.out.println(ccNatan);
+        System.out.println(ceNatan);
 
         // Cria uma ContaPoupanca (também subclasse de contas.Conta).
         // Outro objeto, com memória separada da conta acima.
@@ -164,13 +169,13 @@ public class Main {
         // Exercício 1: torne Conta abstract (ela é um conceito, ninguém tem uma "conta genérica").
         // Depois descomente o bloco abaixo, adicione "import contas.Conta;" lá em cima
         // e observe o que compila e o que não compila.
-        /*
+        
         // Array de Conta guardando duas SUBCLASSES diferentes.
         Conta[] listaContas = {ccNatan, cpWesley};
 
         // Hoje esta linha compila. Depois que Conta virar abstract, vira erro de compilação --
         // e repare que os argumentos estão certos: o problema não é o construtor, é o "new".
-        Conta contaGenerica = new Conta("Fulano", "0000-0");
+        //Conta contaGenerica = new Conta("Fulano", "0000-0");
 
         // Polimorfismo puro: a variável é do tipo Conta, mas cada objeto aplica a SUA regra.
         // Linha separadora.
@@ -196,7 +201,6 @@ public class Main {
 
         // Fim do for.
         }
-        */
         // ------------------------------------------------------------------------------------------------------
         // Linha em branco separando os blocos da saída.
         System.out.println();
@@ -284,6 +288,7 @@ public class Main {
 
         // Fim do for-each.
         }
+
 
         // Separa as linhas do total.
         System.out.println("-".repeat(LARGURA));

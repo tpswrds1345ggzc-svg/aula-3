@@ -11,6 +11,9 @@ package contas;
 //
 // >>> CLASSE: ContaPoupanca É uma Conta, mas é uma classe distinta, com constante própria.
 public class ContaPoupanca extends Conta {
+     public String tipoDeConta() {
+        return "Conta poupanca";
+    }
 
     // Constante só desta subclasse: 0,5% ao mês (regra fictícia da aula).
     private static final double RENDIMENTO_MENSAL = 0.005;

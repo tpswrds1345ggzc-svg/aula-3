@@ -22,10 +22,10 @@ import tributaveis.Tributavel;
 // constantes -> atributos -> construtores -> métodos de negócio -> métodos privados ->
 // getters/setters -> toString(). Não é obrigatório para compilar, mas todo projeto real segue.
 // public abstract class Conta implements Tributavel {
-public class Conta implements Tributavel {
+public abstract class Conta implements Tributavel {
 
     // ---------------------------------------------------------------- constantes
-
+    public abstract String tipoDeConta();
     // Usamos double deixando o exemplo mais simples. Sistema financeiro de verdade usa BigDecimal,
     // porque double tem erro de arredondamento (0.1 + 0.2 != 0.3 em double).
     //
@@ -151,6 +151,14 @@ public class Conta implements Tributavel {
         return true;
 
     // Fim de sacar(double, String).
+    }
+
+    public boolean transferir(Conta destino, double valor) {
+        if (this.sacar(valor)) {
+            destino.depositar(valor);
+            return true;
+        }
+        return false;
     }
 
     // >>> INTERFACE: este é o método exigido pelo contrato Tributavel. Sem ele, a classe
@@ -293,6 +301,7 @@ public class Conta implements Tributavel {
 
         // Devolve o texto pronto; quem chamou decide o que fazer com ele.
         return extrato;
+        
 
     // Fim de toString().
     }

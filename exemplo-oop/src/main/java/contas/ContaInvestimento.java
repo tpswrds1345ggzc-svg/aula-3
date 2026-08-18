@@ -38,16 +38,43 @@ package contas;
 // ============================================================================
 
 // >>> HERANÇA: ContaInvestimento É uma Conta -- por enquanto, só isso.
+
 public class ContaInvestimento extends Conta {
 
-    // >>> OBJETO + HERANÇA: construtor não se herda; só repassa para a mãe.
+    // Constante do IR (Exercício 4)
+    private static final double ALIQUOTA_IR = 0.225;
+
+    // Atributo para somar tudo o que o cliente depositou (Exercício 4)
+    private double totalAplicado;
+
     public ContaInvestimento(String titular, String numero) {
-
-        // >>> HERANÇA: "mãe, monta a SUA parte do objeto com estes dois dados".
         super(titular, numero);
-
-    // Fim do construtor.
+        this.totalAplicado = 0.0;
     }
 
-// Fim da classe ContaInvestimento.
+    // Sobrescreve depositar para somar no totalAplicado além do saldo
+    public void depositar(double valor) {
+        super.depositar(valor);
+        this.totalAplicado += valor;
+    }
+
+    // Método para aplicar rendimento percentual
+    public void aplicarRendimento(double percentual) {
+        double rendimento = getSaldo() * (percentual / 100.0);
+        super.depositar(rendimento); // o rendimento entra como depósito/ganho
+    }
+
+    // Método de cálculo de imposto obrigatório da classe mãe (Exercício 4)
+    public double calcularImposto() {
+        // O imposto incide sobre o lucro (Saldo atual - Total Aplicado)
+        double lucro = getSaldo() - totalAplicado;
+        if (lucro > 0) {
+            return lucro * ALIQUOTA_IR;
+        }
+        return 0.0;
+    }
+
+    public String tipoDeConta() {
+        return "Conta Investimento";
+    }
 }

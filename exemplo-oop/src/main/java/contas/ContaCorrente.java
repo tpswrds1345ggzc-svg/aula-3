@@ -13,6 +13,9 @@ package contas;
 // Diferente de uma subclasse vazia, ela MUDA uma regra: todo saque cobra uma taxa.
 public class ContaCorrente extends Conta {
 
+    public String tipoDeConta() {
+        return "Conta Corrente";
+    }
     // Constante só desta subclasse: R$ 0,50 cobrados por saque.
     private static final double TAXA_SAQUE = 0.50;
 
